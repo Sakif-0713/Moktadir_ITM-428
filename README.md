@@ -83,6 +83,24 @@ mysql -u root -p rag_workbench < database.sql
 
 ---
 
+## 🌐 InfinityFree Free Hosting Deployment Guide
+
+1. **Select PHP 8.3:** In InfinityFree Control Panel → **Select PHP Version** → choose **8.3**.
+2. **Create MySQL Database & Import `database.sql`:**
+   - Go to **MySQL Databases** → create a database (e.g., `if0_XXXXXXXX_rag`).
+   - Open **phpMyAdmin** for that database → **Import** → select `database.sql` → click **Go**.
+3. **Prepare Production Files Locally:**
+   ```bash
+   composer install --no-dev --optimize-autoloader
+   cp .env.infinityfree.example .env
+   ```
+   Edit `.env` with your InfinityFree MySQL host (`sqlXXX.infinityfree.com`), database name, username, password, and `APP_URL`.
+4. **Upload to `htdocs/`:**
+   - Upload the project files (including `.htaccess`, `public/`, `vendor/`, `.env`, `app/`, `bootstrap/`, `config/`, `database/`, `resources/`, `routes/`, `storage/`) directly into `htdocs/` via FileZilla/FTP.
+   - The root `.htaccess` automatically routes traffic to `public/` and blocks direct access to `.env`, `database.sql`, and internal folders.
+
+---
+
 ## ☁️ Cloud Deployment (Neon PostgreSQL)
 For live cloud grading, configure `.env` on your host (Render / Railway / Fly.io) to connect to **Neon**:
 ```env

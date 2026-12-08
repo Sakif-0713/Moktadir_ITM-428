@@ -1,0 +1,13 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct HTTP access to sensitive files on shared hosting (InfinityFree htdocs)
+    RewriteRule ^(\.env.*|composer\.(json|lock)|database\.sql|phpunit\.xml|vercel\.json|package(-lock)?\.json|vite\.config\.js)$ - [F,L]
+
+    # Block direct HTTP access to internal Laravel directories
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|storage|tests|vendor|api)/ - [F,L]
+
+    # Forward all other requests to public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
