@@ -1,20 +1,24 @@
 # PromptLab — AI-Assisted Knowledge & Prompt/RAG Evaluation Workbench
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-moktadiritm428.xo.je-10B981?style=flat-square&logo=googlechrome&logoColor=white)](https://moktadiritm428.xo.je/)
 ![Laravel](https://img.shields.io/badge/Laravel-13.x-FF2D20?style=flat-square&logo=laravel)
 ![PHP](https://img.shields.io/badge/PHP-8.3+-777BB4?style=flat-square&logo=php)
+![MySQL](https://img.shields.io/badge/MySQL-8.0+%20%2F%20MariaDB-4479A1?style=flat-square&logo=mysql&logoColor=white)
 ![PHPUnit](https://img.shields.io/badge/Tests-14%20Passed%20(43%20Assertions)-10B981?style=flat-square)
 ![Course](https://img.shields.io/badge/ZUMS-ITM%20427%20%2F%20ITM%20428%20Lab-2563EB?style=flat-square)
 
 An enterprise-style **Software Engineering & RAG Evaluation Workbench** built with **Laravel MVC**. Designed for **ZUMS ITM 427 (Software Engineering)** & **ITM 428 (Software Engineering Lab)** aligned with **CLO1–CLO4**.
 
-PromptLab enables teams to ingest knowledge documents, test interchangeable chunking and retrieval strategies, version prompt templates with dynamic `{{variables}}`, run side-by-side comparisons, and inspect automated grounding/completeness quality scores—complete with a **1-Click Public Evaluator Demo** and a **deterministic offline fallback** so evaluations never fail without external API keys.
+- **Live Hosted App:** https://moktadiritm428.xo.je/
+- **1-Click Public Evaluator Demo:** https://moktadiritm428.xo.je/demo/guest-login *(no login required)*
+- **GitHub Repository:** https://github.com/Sakif-0713/Moktadir_ITM-428
 
 ---
 
 ## ✨ Key Features
 
 - **1-Click Evaluator Demo (`/demo/guest-login`):** Zero-login friction for instructors and reviewers; launches directly into a pre-seeded workspace.
-- **Interactive 3D Homepage & SaaS UI:** 1-second intro splash, ambient pastel mesh background, and a 3D scroll-driven pipeline walkthrough explaining how RAG evaluation works to any visitor.
+- **Interactive 3D Homepage & SaaS UI:** 1-second intro splash, ambient pastel mesh background, and a 3D scroll-driven pipeline walkthrough explaining how RAG evaluation works.
 - **Workspaces & Role Metadata:** Multi-workspace CRUD with ownership/contributor metadata.
 - **Knowledge Base & Chunking Engine:** Upload `.txt`/`.md` files or paste text, inspect generated chunks, switch chunking strategies, and track document revision history.
 - **Prompt Studio (Memento Pattern):** Edit system/user prompts with automatic `{{variable}}` detection, immutable version snapshots (`PromptVersion`), and one-click rollback.
@@ -33,14 +37,15 @@ PromptLab enables teams to ingest knowledge documents, test interchangeable chun
 
 ---
 
-## 🚀 Local Setup: Laravel (`php artisan`) + MySQL
+## 🚀 Run Locally on Your PC (`php artisan` + MySQL)
 
 ### Prerequisites
-- **PHP 8.3+** (`pdo_mysql`, `pdo_sqlite`, `mbstring`, `openssl`, `tokenizer`)
+- **PHP 8.3+** (with `pdo_mysql`, `pdo_sqlite`, `mbstring`, `openssl`, `tokenizer`)
 - **Composer 2.x**
-- **MySQL 8.0+** or **MariaDB 10.4+** (or SQLite for quick local testing)
+- **MySQL 8.0+** or **MariaDB 10.4+** (e.g., XAMPP, Laragon, WAMP, or standalone MySQL)
 
-### Installation Steps
+### Step-by-Step Setup
+
 ```bash
 # 1. Clone the repository
 git clone https://github.com/Sakif-0713/Moktadir_ITM-428.git
@@ -49,12 +54,16 @@ cd Moktadir_ITM-428
 # 2. Install PHP dependencies
 composer install
 
-# 3. Create environment file & generate app key
+# 3. Create environment file & generate application key
 cp .env.example .env
 php artisan key:generate
 ```
 
-Update `.env` for **MySQL**:
+*(On Windows PowerShell, use `copy .env.example .env` instead of `cp`.)*
+
+### Configure MySQL in `.env`
+Create an empty MySQL database named `rag_workbench` (in phpMyAdmin or MySQL CLI: `CREATE DATABASE rag_workbench;`), then verify `.env` has:
+
 ```env
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
@@ -64,50 +73,38 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-Create the `rag_workbench` database in MySQL/phpMyAdmin, then migrate, seed, and serve:
+### Populate the Database (Choose Either Method)
+
+**Option A — Using Laravel Migrations & Seeders (Recommended):**
 ```bash
 php artisan migrate --seed
-php artisan serve
 ```
-Open **http://127.0.0.1:8000** and click **Get Started / Launch 1-Click Live Demo**.
 
----
-
-## 🗄️ Standalone `database.sql` Import (phpMyAdmin / MySQL CLI)
-A clean, standalone, uncompressed [`database.sql`](database.sql) file is included in the repository root with `CREATE TABLE` statements, foreign keys, indexes, and realistic seed rows.
-
+**Option B — Importing Standalone `database.sql` Directly:**
 ```bash
 mysql -u root -p rag_workbench < database.sql
 ```
-*(Or in **phpMyAdmin**: select `rag_workbench` → **Import** → choose `database.sql` → **Go**.)*
+*(Or in **phpMyAdmin**: select `rag_workbench` → **Import** → choose [`database.sql`](database.sql) → **Go**.)*
+
+### Start the Local Server
+```bash
+php artisan serve
+```
+Open **http://127.0.0.1:8000** in your browser and click **Launch 1-Click Live Demo**.
 
 ---
 
-## 🌐 InfinityFree Free Hosting Deployment Guide
+## 🌐 InfinityFree Shared Hosting Deployment
 
-1. **Select PHP 8.3:** In InfinityFree Control Panel → **Select PHP Version** → choose **8.3**.
-2. **Create MySQL Database & Import `database.sql`:**
-   - Go to **MySQL Databases** → create a database (e.g., `if0_XXXXXXXX_rag`).
-   - Open **phpMyAdmin** for that database → **Import** → select `database.sql` → click **Go**.
+1. **Select PHP 8.3** in InfinityFree Control Panel → **Select PHP Version**.
+2. **Create MySQL Database** and import [`database.sql`](database.sql) via **phpMyAdmin**.
 3. **Prepare Production Files Locally:**
    ```bash
    composer install --no-dev --optimize-autoloader
    cp .env.infinityfree.example .env
    ```
-   Edit `.env` with your InfinityFree MySQL host (`sqlXXX.infinityfree.com`), database name, username, password, and `APP_URL`.
-4. **Upload to `htdocs/`:**
-   - Upload the project files (including `.htaccess`, `public/`, `vendor/`, `.env`, `app/`, `bootstrap/`, `config/`, `database/`, `resources/`, `routes/`, `storage/`) directly into `htdocs/` via FileZilla/FTP.
-   - The root `.htaccess` automatically routes traffic to `public/` and blocks direct access to `.env`, `database.sql`, and internal folders.
-
----
-
-## ☁️ Cloud Deployment (Neon PostgreSQL)
-For live cloud grading, configure `.env` on your host (Render / Railway / Fly.io) to connect to **Neon**:
-```env
-DB_CONNECTION=pgsql
-DB_URL=postgresql://<user>:<password>@<neon-host>/<dbname>?sslmode=require
-```
-If `GEMINI_API_KEY` is omitted or rate-limited, `EvaluationFacade` automatically switches to `DeterministicMockProvider` (`is_fallback = true`) so all runs succeed.
+   Update `.env` with your InfinityFree `APP_URL`, `DB_HOST`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD`.
+4. **Upload** `.htaccess`, `.env`, `artisan`, `composer.json`, `app/`, `bootstrap/`, `config/`, `database/`, `public/`, `resources/`, `routes/`, `storage/`, and `vendor/` into `htdocs/`.
 
 ---
 
@@ -115,7 +112,7 @@ If `GEMINI_API_KEY` is omitted or rate-limited, `EvaluationFacade` automatically
 ```bash
 php artisan test
 ```
-**Latest Verification:** `14 passed, 43 assertions` across:
+**Verification:** `14 passed, 43 assertions` across:
 - **Unit Tests:** Chunking, Retrieval, and Evaluation Rubric Strategies
 - **Boundary & Robustness Tests:** Empty documents, zero/oversized chunk clamping, missing `{{variables}}`, and simulated HTTP 429 API fallback
 - **Integration Tests:** End-to-end `EvaluationFacade` pipeline & `MementoService` rollback

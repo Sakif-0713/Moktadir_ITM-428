@@ -1,11 +1,8 @@
 -- ============================================================================
 -- AI-Assisted Knowledge & Prompt/RAG Evaluation Workbench (ITM 427 / ITM 428)
--- Standalone MySQL / MariaDB Schema & Seed Export (InfinityFree & phpMyAdmin Ready)
+-- Standalone MySQL 8.0+ / MariaDB 10.4+ Compatible Schema & Seed Export
 -- ============================================================================
 
-SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
-START TRANSACTION;
-SET time_zone = "+00:00";
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 
@@ -19,11 +16,6 @@ DROP TABLE IF EXISTS `document_chunks`;
 DROP TABLE IF EXISTS `document_versions`;
 DROP TABLE IF EXISTS `documents`;
 DROP TABLE IF EXISTS `workspaces`;
-DROP TABLE IF EXISTS `jobs`;
-DROP TABLE IF EXISTS `cache_locks`;
-DROP TABLE IF EXISTS `cache`;
-DROP TABLE IF EXISTS `sessions`;
-DROP TABLE IF EXISTS `password_reset_tokens`;
 DROP TABLE IF EXISTS `users`;
 
 -- ----------------------------------------------------------------------------
@@ -41,54 +33,6 @@ CREATE TABLE `users` (
   `updated_at` TIMESTAMP NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `users_email_unique` (`email`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- ----------------------------------------------------------------------------
--- Laravel Core Tables (password_reset_tokens, sessions, cache, jobs)
--- ----------------------------------------------------------------------------
-CREATE TABLE `password_reset_tokens` (
-  `email` VARCHAR(191) NOT NULL,
-  `token` VARCHAR(255) NOT NULL,
-  `created_at` TIMESTAMP NULL DEFAULT NULL,
-  PRIMARY KEY (`email`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-CREATE TABLE `sessions` (
-  `id` VARCHAR(191) NOT NULL,
-  `user_id` BIGINT UNSIGNED NULL DEFAULT NULL,
-  `ip_address` VARCHAR(45) NULL DEFAULT NULL,
-  `user_agent` TEXT NULL,
-  `payload` LONGTEXT NOT NULL,
-  `last_activity` INT NOT NULL,
-  PRIMARY KEY (`id`),
-  KEY `sessions_user_id_index` (`user_id`),
-  KEY `sessions_last_activity_index` (`last_activity`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-CREATE TABLE `cache` (
-  `key` VARCHAR(191) NOT NULL,
-  `value` MEDIUMTEXT NOT NULL,
-  `expiration` INT NOT NULL,
-  PRIMARY KEY (`key`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-CREATE TABLE `cache_locks` (
-  `key` VARCHAR(191) NOT NULL,
-  `owner` VARCHAR(255) NOT NULL,
-  `expiration` INT NOT NULL,
-  PRIMARY KEY (`key`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-CREATE TABLE `jobs` (
-  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-  `queue` VARCHAR(191) NOT NULL,
-  `payload` LONGTEXT NOT NULL,
-  `attempts` TINYINT UNSIGNED NOT NULL,
-  `reserved_at` INT UNSIGNED NULL DEFAULT NULL,
-  `available_at` INT UNSIGNED NOT NULL,
-  `created_at` INT UNSIGNED NOT NULL,
-  PRIMARY KEY (`id`),
-  KEY `jobs_queue_index` (`queue`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------------------------------------------------------
@@ -332,4 +276,3 @@ INSERT INTO `refactor_logs` (`id`, `workspace_id`, `sprint_phase`, `component_mo
 (4, 1, 'Phase 3', 'EvaluationFacade::interpolate', 'Boundary Guard', 'Missing {{variables}} left raw curly braces in prompts.', 'Replaced missing variables deterministically with [missing:var] markers.', 'fix/bva-vars', NOW(), NOW());
 
 SET FOREIGN_KEY_CHECKS = 1;
-COMMIT;
